@@ -6,6 +6,7 @@
  * @module
  */
 
+import process from "node:process";
 import Moloni from "./src/index.ts";
 
 /** Higitotal company id used as the default `company_id` for the Moloni API. */
@@ -16,7 +17,7 @@ export const HIGITOTAL_ID = 240211;
  *
  * Looks up `MOLONI_CLIENT_ID`, `MOLONI_CLIENT_SECRET`, `MOLONI_USER`, and
  * `MOLONI_PASSWORD`, defaulting each missing variable to an empty string.
- * Requires Deno's `--allow-env` permission.
+ * Works on Deno (with `--allow-env`), Bun and Node.
  *
  * @returns The credentials read from the environment.
  */
@@ -27,10 +28,10 @@ export function createMoloniCredentials(): {
   password: string;
 } {
   return {
-    clientId: Deno.env.get("MOLONI_CLIENT_ID") || "",
-    clientSecret: Deno.env.get("MOLONI_CLIENT_SECRET") || "",
-    username: Deno.env.get("MOLONI_USER") || "",
-    password: Deno.env.get("MOLONI_PASSWORD") || "",
+    clientId: process.env.MOLONI_CLIENT_ID || "",
+    clientSecret: process.env.MOLONI_CLIENT_SECRET || "",
+    username: process.env.MOLONI_USER || "",
+    password: process.env.MOLONI_PASSWORD || "",
   };
 }
 
